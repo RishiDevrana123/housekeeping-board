@@ -43,8 +43,12 @@ export function createSeed() {
     checkedOutAt,
   });
 
-  const todayAt = (hour, minute = 0) =>
-    new Date(`${today}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00`).toISOString();
+  // Realistic, already-in-the-past checkout times, whatever hour the server boots.
+  const minutesAgo = (n) => {
+    const at = new Date(Date.now() - n * 60_000);
+    const earliest = new Date(`${today}T00:05:00`);
+    return (at < earliest ? earliest : at).toISOString();
+  };
 
   const rooms = [
     room('101', 1, 'King · garden view', 'occupied', {
@@ -56,14 +60,14 @@ export function createSeed() {
       expectedArrival: today,
     }),
     room('103', 1, 'Queen · courtyard', 'dirty', {
-      guest: guest('Sofia Rossi', addDays(today, -3), today, 1, todayAt(9, 40)),
+      guest: guest('Sofia Rossi', addDays(today, -3), today, 1, minutesAgo(170)),
       notes: [],
     }),
     room('104', 2, 'King · balcony', 'occupied', {
       guest: guest('Daniel Okafor', today, addDays(today, 3), 2),
     }),
     room('105', 2, 'Twin · city view', 'dirty', {
-      guest: guest('Hannah Weber', addDays(today, -4), today, 1, todayAt(11, 5)),
+      guest: guest('Hannah Weber', addDays(today, -4), today, 1, minutesAgo(100)),
     }),
     room('106', 2, 'Queen · city view', 'ready'),
     room('201', 3, 'Suite · terrace', 'occupied', {
@@ -84,7 +88,7 @@ export function createSeed() {
     }),
     room('203', 3, 'Queen · garden view', 'ready'),
     room('204', 3, 'Twin · garden view', 'dirty', {
-      guest: guest('Yuki Tanaka', addDays(today, -2), today, 2, todayAt(10, 20)),
+      guest: guest('Yuki Tanaka', addDays(today, -2), today, 2, minutesAgo(215)),
       expectedArrival: today,
     }),
   ];
