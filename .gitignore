@@ -5,4 +5,5 @@ server/public/
 .env.local
 *.log
 preview/
+prep/
 .DS_Store
