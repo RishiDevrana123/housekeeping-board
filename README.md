@@ -1,6 +1,6 @@
 # Housekeeping board — Hotel Solenne
 
-**Live:** _link goes here after deploy_
+**Live:** https://housekeeping-board-yarw.onrender.com
 
 A small housekeeping product for a 10-room hotel. Rooms are grouped by status
 (`occupied`, `dirty`, `ready`), a tap opens the room, and the main actions are
