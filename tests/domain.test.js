@@ -234,7 +234,9 @@ test('a bad event rejects the whole batch without changing anything', () => {
 
 test('the board groups count and flag arrivals for today', () => {
   const state = fresh();
-  const board = buildBoard(state, at('2026-12-13T08:00:00Z'));
+  // The seed is built around the real current date, so anchor the board to it.
+  const arrival = state.rooms.find((r) => r.expectedArrival);
+  const board = buildBoard(state, new Date(`${arrival.expectedArrival}T12:00:00`));
   const total = board.summary.occupied + board.summary.dirty + board.summary.ready;
 
   assert.equal(board.rooms.length, 10);
