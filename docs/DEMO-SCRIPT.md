@@ -16,22 +16,36 @@ device toolbar) for the phone beats. Keep the cursor visible and slow.
 | 4:10–4:40 | Terminal: `npm test`. Then POST events.jsonl, show 101/102. | "Twenty-five tests. The messy updates: duplicates ignored, out-of-order discarded, 101 dirty with one task, 102 occupied because its checkout happened before its check-in." |
 | 4:40–5:00 | Back to the board. | "What I'd do next: Postgres and staff roles, push instead of polling, and an undo for checkout." |
 
+## Before you hit record
+
+1. Open the live link once and wait for the board — the free tier sleeps after
+   15 idle minutes and takes ~40s to wake.
+2. Local copy for the terminal beats: `npm run build` then `npm start`, and keep
+   `http://localhost:3000` in a second tab (fresh seed, 4 occupied / 3 dirty / 3
+   ready).
+3. `npm test` once in a clean terminal so the 25-pass output is warm.
+4. Windows: 1440px for the desktop beats, then 390px in the device toolbar for
+   the phone beats. One take, cursor slow.
+
 ## Terminal commands for the demo
 
-```bash
+```powershell
 npm test
-
-curl -X POST http://localhost:3000/api/events \
-  -H "Content-Type: application/json" \
-  --data "[$(paste -sd, events.jsonl)]"
-
-curl http://localhost:3000/api/health
 ```
 
-Windows PowerShell equivalent for the events body:
+Messy updates — the table is the point (applied, duplicate, stale):
 
 ```powershell
 $body = "[" + ((Get-Content events.jsonl) -join ",") + "]"
-Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/events `
-  -ContentType "application/json" -Body $body
+(Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/events `
+  -ContentType "application/json" -Body $body).events |
+  Select-Object event_id, type, room, status | Format-Table -AutoSize
+```
+
+Then refresh `http://localhost:3000`: 101 is dirty with one cleaning task, 102 is
+occupied, because 102's checkout happened before its check-in. The live site keeps
+its own state — the events only touch the local copy.
+
+```powershell
+Invoke-RestMethod http://localhost:3000/api/health
 ```
