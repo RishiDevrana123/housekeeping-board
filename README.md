@@ -187,17 +187,20 @@ nothing is silently lost and nothing is made up.
 
 ## Deployment
 
-`render.yaml` is ready for Render's free tier: one service serves the React build
-and the API, so the link is a single URL with no setup.
+Deployed on Render's free tier as a single Node web service that serves the
+React build and the API, so the link is one URL with no setup:
 
-```bash
-# Render dashboard → New → Blueprint → this repo, then set AI_API_KEY
-```
+**https://housekeeping-board-yarw.onrender.com**
+
+`render.yaml` describes the same service (build `npm install --include=dev &&
+npm run build`, start `npm start`, `NODE_VERSION` 22.11.0, health check
+`/api/health`) for a Blueprint deploy. The live service auto-deploys on every
+push to `main`.
 
 Free-tier caveats, stated plainly: the service sleeps after 15 minutes and takes
-~30–50 seconds to wake (the client shows a waking message), and the disk is
-ephemeral, so a redeploy reseeds the ten rooms. A real deployment would use
-Postgres and a paid instance.
+~30-50 seconds to wake (the client shows "a cold server can take a few seconds"
+instead of a blank screen), and the disk is ephemeral, so a restart or redeploy
+reseeds the ten rooms. A real deployment would use Postgres and a paid instance.
 
 Any Node host works: `npm install && npm run build && npm start`.
 
